@@ -1,10 +1,12 @@
 "use client";
 
+import { Badge } from "@/components/ui/badge";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { INSERT_TYPE_LABELS } from "@/lib/insert-types";
 import type { ConversationMessage } from "@/types/conversation";
 import { AlertTriangle, BookOpen, FileCode, PenLine } from "lucide-react";
 import { useEffect, useRef } from "react";
@@ -104,6 +106,11 @@ function ChatMessage({ message }: { message: ConversationMessage }) {
 
       <div className="text-sm text-foreground leading-relaxed">
         {message.content}
+        {metadata?.insertType && (
+          <Badge className="ml-1.5 bg-blue-500/15 text-blue-400">
+            {INSERT_TYPE_LABELS[metadata.insertType as keyof typeof INSERT_TYPE_LABELS] ?? metadata.insertType}
+          </Badge>
+        )}
         {metadata?.skills && metadata.skills.length > 0 && (
           <Tooltip>
             <TooltipTrigger asChild>

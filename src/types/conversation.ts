@@ -14,6 +14,8 @@ export interface AssistantMetadata {
   edits?: EditOperation[];
   /** Model used for generation */
   model?: string;
+  /** Detected insert type for this generation */
+  insertType?: string;
 }
 
 export interface ConversationMessage {

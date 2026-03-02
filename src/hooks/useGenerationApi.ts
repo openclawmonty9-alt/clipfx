@@ -187,6 +187,7 @@ export function useGenerationApi(): UseGenerationApiReturn {
                 streamMetadata = {
                   ...streamMetadata,
                   skills: event.skills,
+                  insertType: event.insertType,
                 };
                 onPendingMessage?.(event.skills);
               } else if (event.type === "reasoning-start") {
