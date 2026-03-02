@@ -1,7 +1,8 @@
 import { auth } from "@clerk/nextjs/server";
 import { db } from "@/db";
-import { generations, users } from "@/db/schema";
+import { generations } from "@/db/schema";
 import { and, eq } from "drizzle-orm";
+import { ensureUser } from "@/lib/ensure-user";
 
 export async function GET(
   _req: Request,
@@ -14,12 +15,7 @@ export async function GET(
 
   const { id } = await params;
 
-  const [user] = await db
-    .select()
-    .from(users)
-    .where(eq(users.clerkId, clerkId))
-    .limit(1);
-
+  const user = await ensureUser(clerkId);
   if (!user) {
     return new Response("User not found", { status: 404 });
   }
