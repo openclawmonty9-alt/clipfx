@@ -30,5 +30,20 @@ export async function GET() {
     limit: plan.limit,
     resolution: plan.resolution,
     planName: plan.name,
+    onboardingCompleted: user.onboardingCompleted,
   });
+}
+
+export async function PATCH() {
+  const { userId: clerkId } = await auth();
+  if (!clerkId) {
+    return new Response("Unauthorized", { status: 401 });
+  }
+
+  await db
+    .update(users)
+    .set({ onboardingCompleted: true })
+    .where(eq(users.clerkId, clerkId));
+
+  return Response.json({ ok: true });
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { BrandKitBanner } from "@/components/BrandKit/BrandKitBanner";
+import { OnboardingWizard } from "@/components/Onboarding/OnboardingWizard";
 import { type BrandKit, loadBrandKit } from "@/lib/brand-kit";
 import { Loader2 } from "lucide-react";
 import type { NextPage } from "next";
@@ -47,6 +48,7 @@ function GeneratePageContent() {
   const [hasAutoStarted, setHasAutoStarted] = useState(false);
   const [hasGeneratedOnce, setHasGeneratedOnce] = useState(false);
   const [brandKit, setBrandKit] = useState<BrandKit | undefined>(undefined);
+  const [showOnboarding, setShowOnboarding] = useState(false);
   const [generationError, setGenerationError] = useState<{
     message: string;
     type: GenerationErrorType;
@@ -130,7 +132,7 @@ function GeneratePageContent() {
     onClearErrorCorrection: useCallback(() => setErrorCorrection(null), []),
   });
 
-  // Load brand kit: try API first, fall back to localStorage
+  // Load brand kit and check onboarding status
   useEffect(() => {
     async function loadKit() {
       try {
@@ -155,8 +157,24 @@ function GeneratePageContent() {
       }
       setBrandKit(loadBrandKit());
     }
+
+    async function checkOnboarding() {
+      try {
+        const res = await fetch("/api/usage");
+        if (res.ok) {
+          const data = await res.json();
+          if (data.onboardingCompleted === false) {
+            setShowOnboarding(true);
+          }
+        }
+      } catch {
+        // Not authenticated or API unavailable
+      }
+    }
+
     loadKit();
-  }, []);
+    if (!initialPrompt) checkOnboarding();
+  }, [initialPrompt]);
 
   // Sync refs
   useEffect(() => {
@@ -285,6 +303,9 @@ function GeneratePageContent() {
 
   return (
     <PageLayout showLogoAsLink>
+      {showOnboarding && (
+        <OnboardingWizard onComplete={() => setShowOnboarding(false)} />
+      )}
       <div className="flex-1 flex flex-col min-[1000px]:flex-row min-w-0 overflow-hidden">
         {/* Chat History Sidebar */}
         <ChatSidebar
