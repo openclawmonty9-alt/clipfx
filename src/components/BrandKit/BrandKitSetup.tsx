@@ -13,12 +13,50 @@ import { ColorPicker } from "./ColorPicker";
 import { FontSelector } from "./FontSelector";
 import { MotionStyleSelector } from "./MotionStyleSelector";
 
+async function fetchBrandKitFromApi(): Promise<BrandKit | null> {
+  try {
+    const res = await fetch("/api/brand-kit");
+    if (!res.ok) return null;
+    const kits = await res.json();
+    if (kits.length === 0) return null;
+    const k = kits[0];
+    return {
+      primaryColor: k.primaryColor,
+      secondaryColor: k.secondaryColor,
+      accentColor: k.accentColor,
+      headingFont: k.headingFont,
+      bodyFont: k.bodyFont,
+      motionStyle: k.motionStyle,
+    };
+  } catch {
+    return null;
+  }
+}
+
+async function saveBrandKitToApi(kit: BrandKit): Promise<boolean> {
+  try {
+    const res = await fetch("/api/brand-kit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(kit),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
 export function BrandKitSetup() {
   const [kit, setKit] = useState<BrandKit | null>(null);
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
-    setKit(loadBrandKit());
+    async function load() {
+      // Try API first, fall back to localStorage
+      const apiKit = await fetchBrandKitFromApi();
+      setKit(apiKit ?? loadBrandKit());
+    }
+    load();
   }, []);
 
   if (!kit) return null;
@@ -28,9 +66,13 @@ export function BrandKitSetup() {
     setSaved(false);
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
     if (!kit) return;
-    saveBrandKit(kit);
+    // Save to both API and localStorage for offline fallback
+    const apiSaved = await saveBrandKitToApi(kit);
+    if (!apiSaved) {
+      saveBrandKit(kit);
+    }
     setSaved(true);
     setTimeout(() => setSaved(false), 2000);
   };

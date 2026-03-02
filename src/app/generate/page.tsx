@@ -128,9 +128,32 @@ function GeneratePageContent() {
     onClearErrorCorrection: useCallback(() => setErrorCorrection(null), []),
   });
 
-  // Load brand kit from localStorage on mount
+  // Load brand kit: try API first, fall back to localStorage
   useEffect(() => {
-    setBrandKit(loadBrandKit());
+    async function loadKit() {
+      try {
+        const res = await fetch("/api/brand-kit");
+        if (res.ok) {
+          const kits = await res.json();
+          if (kits.length > 0) {
+            const k = kits[0];
+            setBrandKit({
+              primaryColor: k.primaryColor,
+              secondaryColor: k.secondaryColor,
+              accentColor: k.accentColor,
+              headingFont: k.headingFont,
+              bodyFont: k.bodyFont,
+              motionStyle: k.motionStyle,
+            });
+            return;
+          }
+        }
+      } catch {
+        // API unavailable — fall through to localStorage
+      }
+      setBrandKit(loadBrandKit());
+    }
+    loadKit();
   }, []);
 
   // Sync refs
