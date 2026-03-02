@@ -10,14 +10,12 @@ interface PageLayoutProps {
 
 export function PageLayout({
   children,
-  rightContent,
   showLogoAsLink = false,
 }: PageLayoutProps) {
   return (
     <div className="h-screen w-screen bg-background flex flex-col">
-      <header className="flex justify-between items-start py-8 px-12 shrink-0">
+      <header className="flex items-center py-4 px-6 shrink-0 border-b border-zinc-800/50">
         <Header asLink={showLogoAsLink} />
-        {rightContent}
       </header>
       {children}
     </div>
