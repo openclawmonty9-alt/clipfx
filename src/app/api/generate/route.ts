@@ -9,7 +9,9 @@ import {
   VALIDATION_PROMPT,
   FOLLOW_UP_SYSTEM_PROMPT,
   INSERT_TYPE_DETECTION_PROMPT,
+  buildBrandKitPrompt,
 } from "@/lib/prompts";
+import { BrandKitSchema, type BrandKit } from "@/lib/brand-kit";
 import { InsertTypeDetectionSchema } from "@/lib/insert-types";
 import { createOpenAI } from "@ai-sdk/openai";
 import { generateObject, streamText } from "ai";
@@ -156,6 +158,8 @@ interface GenerateRequest {
   previouslyUsedSkills?: string[];
   /** Base64 image data URLs for visual context */
   frameImages?: string[];
+  /** Brand kit settings to inject into generation */
+  brandKit?: BrandKit;
 }
 
 interface GenerateResponse {
@@ -181,7 +185,18 @@ export async function POST(req: Request) {
     errorCorrection,
     previouslyUsedSkills = [],
     frameImages,
+    brandKit: rawBrandKit,
   }: GenerateRequest = await req.json();
+
+  // Validate brand kit if provided
+  let brandKit: BrandKit | null = null;
+  if (rawBrandKit) {
+    try {
+      brandKit = BrandKitSchema.parse(rawBrandKit);
+    } catch {
+      // Invalid brand kit — ignore silently
+    }
+  }
 
   const apiKey = process.env.OPENAI_API_KEY;
 
@@ -278,9 +293,13 @@ export async function POST(req: Request) {
 
   // Load skill-specific content only for NEW skills (previously used skills are already in context)
   const skillContent = getCombinedSkillContent(newSkills as SkillName[]);
-  const enhancedSystemPrompt = skillContent
-    ? `${SYSTEM_PROMPT}\n\n## SKILL-SPECIFIC GUIDANCE\n${skillContent}`
-    : SYSTEM_PROMPT;
+  const brandKitSection = brandKit
+    ? `\n\n## ${buildBrandKitPrompt(brandKit)}`
+    : "";
+  const skillSection = skillContent
+    ? `\n\n## SKILL-SPECIFIC GUIDANCE\n${skillContent}`
+    : "";
+  const enhancedSystemPrompt = `${SYSTEM_PROMPT}${brandKitSection}${skillSection}`;
 
   // FOLLOW-UP MODE: Use non-streaming generateObject for faster edits
   if (isFollowUp && currentCode) {

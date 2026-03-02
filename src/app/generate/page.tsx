@@ -1,5 +1,6 @@
 "use client";
 
+import { type BrandKit, loadBrandKit } from "@/lib/brand-kit";
 import { Loader2 } from "lucide-react";
 import type { NextPage } from "next";
 import { useSearchParams } from "next/navigation";
@@ -42,6 +43,7 @@ function GeneratePageContent() {
   const [prompt, setPrompt] = useState(initialPrompt);
   const [hasAutoStarted, setHasAutoStarted] = useState(false);
   const [hasGeneratedOnce, setHasGeneratedOnce] = useState(false);
+  const [brandKit, setBrandKit] = useState<BrandKit | undefined>(undefined);
   const [generationError, setGenerationError] = useState<{
     message: string;
     type: GenerationErrorType;
@@ -124,6 +126,11 @@ function GeneratePageContent() {
     onClearGenerationError: useCallback(() => setGenerationError(null), []),
     onClearErrorCorrection: useCallback(() => setErrorCorrection(null), []),
   });
+
+  // Load brand kit from localStorage on mount
+  useEffect(() => {
+    setBrandKit(loadBrandKit());
+  }, []);
 
   // Sync refs
   useEffect(() => {
@@ -283,6 +290,8 @@ function GeneratePageContent() {
           fps={fps}
           durationInFrames={durationInFrames}
           currentFrame={currentFrame}
+          // Brand kit
+          brandKit={brandKit}
         />
 
         {/* Main content area */}

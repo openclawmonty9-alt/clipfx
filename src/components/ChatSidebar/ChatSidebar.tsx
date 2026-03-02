@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { useGenerationApi } from "@/hooks/useGenerationApi";
+import type { BrandKit } from "@/lib/brand-kit";
 import { cn } from "@/lib/utils";
 import type {
   AssistantMetadata,
@@ -77,6 +78,8 @@ interface ChatSidebarProps {
   fps?: number;
   durationInFrames?: number;
   currentFrame?: number;
+  // Brand kit
+  brandKit?: BrandKit;
 }
 
 export const ChatSidebar = forwardRef<ChatSidebarRef, ChatSidebarProps>(
@@ -107,6 +110,7 @@ export const ChatSidebar = forwardRef<ChatSidebarRef, ChatSidebarProps>(
       fps = 30,
       durationInFrames = 150,
       currentFrame = 0,
+      brandKit,
     },
     ref,
   ) {
@@ -140,6 +144,7 @@ export const ChatSidebar = forwardRef<ChatSidebarRef, ChatSidebarProps>(
           hasManualEdits,
           errorCorrection,
           frameImages: options?.attachedImages,
+          brandKit,
         },
         {
           onCodeGenerated,

@@ -3,6 +3,7 @@ import {
   stripMarkdownFences,
   validateGptResponse,
 } from "@/helpers/sanitize-response";
+import type { BrandKit } from "@/lib/brand-kit";
 import type {
   AssistantMetadata,
   ConversationContextMessage,
@@ -53,6 +54,7 @@ interface GenerationContext {
   hasManualEdits: boolean;
   errorCorrection?: ErrorCorrectionContext;
   frameImages?: string[];
+  brandKit?: BrandKit;
 }
 
 interface UseGenerationApiReturn {
@@ -87,6 +89,7 @@ export function useGenerationApi(): UseGenerationApiReturn {
         hasManualEdits,
         errorCorrection,
         frameImages,
+        brandKit,
       } = context;
 
       const {
@@ -124,6 +127,7 @@ export function useGenerationApi(): UseGenerationApiReturn {
             hasManualEdits,
             errorCorrection,
             frameImages,
+            brandKit,
           }),
         });
 

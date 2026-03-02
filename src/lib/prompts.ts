@@ -101,6 +101,21 @@ IMPORTANT:
 - The insert MUST maintain a transparent background — never add backgroundColor to the root AbsoluteFill.
 - Keep all constants at the top of the component body for easy editing.`;
 
+import { type BrandKit, SPRING_PRESETS } from "./brand-kit";
+
+export function buildBrandKitPrompt(kit: BrandKit): string {
+  const springConfig = SPRING_PRESETS[kit.motionStyle];
+  return `
+BRAND IDENTITY (use these unless the user explicitly overrides):
+- Primary Color: ${kit.primaryColor}
+- Secondary Color: ${kit.secondaryColor}
+- Accent Color: ${kit.accentColor}
+- Heading Font: '${kit.headingFont}, sans-serif'
+- Body Font: '${kit.bodyFont}, sans-serif'
+- Motion Style: ${kit.motionStyle} — use spring config { damping: ${springConfig.damping}, mass: ${springConfig.mass} } as default for animations
+`;
+}
+
 export const INSERT_TYPE_DETECTION_PROMPT = `Classify this creator's description into the most appropriate insert type for an animated video overlay.
 
 INSERT TYPES:
