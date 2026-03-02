@@ -180,8 +180,11 @@ function DemoPageContent() {
                 Component={Component}
                 durationInFrames={durationInFrames}
                 fps={fps}
+                compositionWidth={1920}
+                compositionHeight={1080}
                 onDurationChange={setDurationInFrames}
                 onFpsChange={setFps}
+                onDimensionsChange={() => {}}
                 isCompiling={isCompiling}
                 isStreaming={false}
                 error={error}

@@ -55,8 +55,11 @@ interface AnimationPlayerProps {
   Component: React.ComponentType | null;
   durationInFrames: number;
   fps: number;
+  compositionWidth: number;
+  compositionHeight: number;
   onDurationChange: (duration: number) => void;
   onFpsChange: (fps: number) => void;
+  onDimensionsChange: (width: number, height: number) => void;
   isCompiling: boolean;
   isStreaming: boolean;
   error: string | null;
@@ -70,8 +73,11 @@ export const AnimationPlayer: React.FC<AnimationPlayerProps> = ({
   Component,
   durationInFrames,
   fps,
+  compositionWidth,
+  compositionHeight,
   onDurationChange,
   onFpsChange,
+  onDimensionsChange,
   isCompiling,
   isStreaming,
   error,
@@ -176,8 +182,8 @@ export const AnimationPlayer: React.FC<AnimationPlayerProps> = ({
           ))}
         </div>
         <div
-          className="w-full aspect-video max-h-[calc(100%-80px)] rounded-lg overflow-hidden shadow-[0_0_60px_rgba(0,0,0,0.5)]"
-          style={BG_STYLES[previewBg]}
+          className="w-full max-h-[calc(100%-80px)] rounded-lg overflow-hidden shadow-[0_0_60px_rgba(0,0,0,0.5)]"
+          style={{ ...BG_STYLES[previewBg], aspectRatio: `${compositionWidth} / ${compositionHeight}` }}
         >
           <Player
             ref={playerRef}
@@ -185,8 +191,8 @@ export const AnimationPlayer: React.FC<AnimationPlayerProps> = ({
             component={Component}
             durationInFrames={durationInFrames}
             fps={fps}
-            compositionHeight={1080}
-            compositionWidth={1920}
+            compositionHeight={compositionHeight}
+            compositionWidth={compositionWidth}
             style={{
               width: "100%",
               height: "100%",
@@ -211,6 +217,9 @@ export const AnimationPlayer: React.FC<AnimationPlayerProps> = ({
             onDurationChange={onDurationChange}
             fps={fps}
             onFpsChange={onFpsChange}
+            compositionWidth={compositionWidth}
+            compositionHeight={compositionHeight}
+            onDimensionsChange={onDimensionsChange}
           />
         </div>
       </>

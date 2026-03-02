@@ -36,6 +36,8 @@ function GeneratePageContent() {
     examples[0]?.durationInFrames || 150,
   );
   const [fps, setFps] = useState(examples[0]?.fps || 30);
+  const [compositionWidth, setCompositionWidth] = useState(1920);
+  const [compositionHeight, setCompositionHeight] = useState(1080);
   const [currentFrame, setCurrentFrame] = useState(0);
   const [isStreaming, setIsStreaming] = useState(willAutoStart);
   const [streamPhase, setStreamPhase] = useState<StreamPhase>(
@@ -337,8 +339,14 @@ function GeneratePageContent() {
                 Component={generationError ? null : Component}
                 durationInFrames={durationInFrames}
                 fps={fps}
+                compositionWidth={compositionWidth}
+                compositionHeight={compositionHeight}
                 onDurationChange={setDurationInFrames}
                 onFpsChange={setFps}
+                onDimensionsChange={(w, h) => {
+                  setCompositionWidth(w);
+                  setCompositionHeight(h);
+                }}
                 isCompiling={isCompiling}
                 isStreaming={isStreaming}
                 error={generationError?.message || codeError}
