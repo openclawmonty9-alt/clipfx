@@ -1,10 +1,38 @@
 "use client";
 
+import { cn } from "@/lib/utils";
 import { Player, type ErrorFallback, type PlayerRef } from "@remotion/player";
-import React, { useEffect, useRef } from "react";
+import { Grid3x3, Moon, Sun } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
 import { ErrorDisplay, type ErrorType } from "../ErrorDisplay";
 import { RenderControls } from "./RenderControls";
 import { SettingsModal } from "./SettingsModal";
+
+type PreviewBg = "checkerboard" | "dark" | "light";
+
+const CHECKERBOARD_STYLE: React.CSSProperties = {
+  backgroundImage: [
+    "linear-gradient(45deg, #1a1a1a 25%, transparent 25%)",
+    "linear-gradient(-45deg, #1a1a1a 25%, transparent 25%)",
+    "linear-gradient(45deg, transparent 75%, #1a1a1a 75%)",
+    "linear-gradient(-45deg, transparent 75%, #1a1a1a 75%)",
+  ].join(", "),
+  backgroundSize: "20px 20px",
+  backgroundPosition: "0 0, 0 10px, 10px -10px, -10px 0px",
+  backgroundColor: "#2a2a2a",
+};
+
+const BG_STYLES: Record<PreviewBg, React.CSSProperties> = {
+  checkerboard: CHECKERBOARD_STYLE,
+  dark: { backgroundColor: "#1a1a1a" },
+  light: { backgroundColor: "#f5f5f5" },
+};
+
+const BG_OPTIONS: { value: PreviewBg; icon: React.ElementType; label: string }[] = [
+  { value: "checkerboard", icon: Grid3x3, label: "Checkerboard" },
+  { value: "dark", icon: Moon, label: "Dark" },
+  { value: "light", icon: Sun, label: "Light" },
+];
 
 const errorTitles: Record<ErrorType, string> = {
   validation: "Invalid Prompt",
@@ -53,6 +81,7 @@ export const AnimationPlayer: React.FC<AnimationPlayerProps> = ({
   onFrameChange,
 }) => {
   const playerRef = useRef<PlayerRef>(null);
+  const [previewBg, setPreviewBg] = useState<PreviewBg>("checkerboard");
 
   // Listen for runtime errors from the Player's error boundary
   // Component is included in deps because the Player remounts when Component changes (via key={Component.toString()})
@@ -127,7 +156,29 @@ export const AnimationPlayer: React.FC<AnimationPlayerProps> = ({
 
     return (
       <>
-        <div className="w-full aspect-video max-h-[calc(100%-80px)] rounded-lg overflow-hidden shadow-[0_0_60px_rgba(0,0,0,0.5)]">
+        {/* Background toggle */}
+        <div className="flex items-center gap-1 mb-2">
+          {BG_OPTIONS.map(({ value, icon: Icon, label }) => (
+            <button
+              key={value}
+              type="button"
+              onClick={() => setPreviewBg(value)}
+              title={label}
+              className={cn(
+                "rounded p-1.5 transition-colors",
+                previewBg === value
+                  ? "bg-secondary text-foreground"
+                  : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              <Icon className="w-3.5 h-3.5" />
+            </button>
+          ))}
+        </div>
+        <div
+          className="w-full aspect-video max-h-[calc(100%-80px)] rounded-lg overflow-hidden shadow-[0_0_60px_rgba(0,0,0,0.5)]"
+          style={BG_STYLES[previewBg]}
+        >
           <Player
             ref={playerRef}
             key={Component.toString()}
