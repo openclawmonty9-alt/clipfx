@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandKitBanner } from "@/components/BrandKit/BrandKitBanner";
 import { type BrandKit, loadBrandKit } from "@/lib/brand-kit";
 import { Loader2 } from "lucide-react";
 import type { NextPage } from "next";
@@ -296,6 +297,9 @@ function GeneratePageContent() {
 
         {/* Main content area */}
         <div className="flex-1 flex flex-col min-w-0 pr-12 pb-8 overflow-hidden">
+          <div className="px-4 pt-4">
+            <BrandKitBanner />
+          </div>
           <TabPanel
             codeContent={
               <CodeEditor
