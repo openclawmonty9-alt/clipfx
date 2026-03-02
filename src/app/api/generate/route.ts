@@ -8,7 +8,9 @@ import {
   SYSTEM_PROMPT,
   VALIDATION_PROMPT,
   FOLLOW_UP_SYSTEM_PROMPT,
+  INSERT_TYPE_DETECTION_PROMPT,
 } from "@/lib/prompts";
+import { InsertTypeDetectionSchema } from "@/lib/insert-types";
 import { createOpenAI } from "@ai-sdk/openai";
 import { generateObject, streamText } from "ai";
 import { z } from "zod";
@@ -164,6 +166,7 @@ interface GenerateResponse {
     editType: "tool_edit" | "full_replacement";
     edits?: EditOperation[];
     model: string;
+    insertType?: string | null;
   };
 }
 
@@ -223,6 +226,22 @@ export async function POST(req: Request) {
     } catch (validationError) {
       // On validation error, allow through rather than blocking
       console.error("Validation error:", validationError);
+    }
+  }
+
+  // Detect insert type from user prompt
+  let detectedInsertType: string | null = null;
+  if (!isFollowUp) {
+    try {
+      const { object: typeResult } = await generateObject({
+        model: openai(modelName),
+        schema: InsertTypeDetectionSchema,
+        prompt: `${INSERT_TYPE_DETECTION_PROMPT}\n\nUser description: "${prompt}"`,
+      });
+      detectedInsertType = typeResult.insertType;
+      console.log("Detected insert type:", detectedInsertType);
+    } catch {
+      // Non-fatal — continue without type detection
     }
   }
 
@@ -438,6 +457,7 @@ Analyze the request and decide: use targeted edits (type: "edit") for small chan
           editType,
           edits: appliedEdits,
           model: modelName,
+          insertType: detectedInsertType,
         },
       };
 
@@ -518,6 +538,7 @@ Analyze the request and decide: use targeted edits (type: "edit") for small chan
     const metadataEvent = `data: ${JSON.stringify({
       type: "metadata",
       skills: detectedSkills,
+      insertType: detectedInsertType,
     })}\n\n`;
 
     // Create a new stream that prepends metadata before the LLM stream

@@ -100,3 +100,18 @@ IMPORTANT:
 - The user may have manually edited the code. Respect their changes unless they explicitly ask to override them.
 - The insert MUST maintain a transparent background — never add backgroundColor to the root AbsoluteFill.
 - Keep all constants at the top of the component body for easy editing.`;
+
+export const INSERT_TYPE_DETECTION_PROMPT = `Classify this creator's description into the most appropriate insert type for an animated video overlay.
+
+INSERT TYPES:
+- stat-counter: Numbers, metrics, prices, percentages, statistics ("makes $3K/month", "grew 340%")
+- comparison: Side-by-side, before/after, vs, pros/cons ("Plan A vs Plan B", "before and after")
+- process-flow: Steps, sequences, tutorials, how-to ("3 steps to...", "first... then... finally")
+- metric-card: Single key metric with icon and label ("Monthly Revenue: $12K", "Users: 50K")
+- callout: Quotes, highlights, key takeaways, "did you know" ("Key insight:", "Important:")
+- progress: Progress bars, completion rates, percentages ("80% complete", "4 out of 5")
+- list-reveal: Ranked lists, top N, multiple items ("Top 5 mistakes", "Best tools")
+- timeline: Chronological events, milestones, history ("2020: launched, 2021: grew...")
+- chart: Data visualization, trends, graphs ("revenue over time", "growth chart")
+
+Classify the user's description. If ambiguous, pick the type that would create the most visually impactful insert.`;
