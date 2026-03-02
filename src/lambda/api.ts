@@ -29,11 +29,14 @@ const makeRequest = async <Res>(
 
 export const renderVideo = async ({
   inputProps,
+  codec,
 }: {
   inputProps: z.infer<typeof CompositionProps>;
+  codec?: "vp8" | "prores" | "h264";
 }) => {
   const body: z.infer<typeof RenderRequest> = {
     inputProps,
+    codec,
   };
 
   return makeRequest<RenderMediaOnLambdaOutput>("/api/lambda/render", body);

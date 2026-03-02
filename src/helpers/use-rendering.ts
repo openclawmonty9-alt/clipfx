@@ -35,7 +35,12 @@ const wait = async (milliSeconds: number) => {
   });
 };
 
-export const useRendering = (inputProps: z.infer<typeof CompositionProps>) => {
+type Codec = "vp8" | "prores" | "h264";
+
+export const useRendering = (
+  inputProps: z.infer<typeof CompositionProps>,
+  codec: Codec = "vp8",
+) => {
   const [state, setState] = useState<State>({
     status: "init",
   });
@@ -45,7 +50,10 @@ export const useRendering = (inputProps: z.infer<typeof CompositionProps>) => {
       status: "invoking",
     });
     try {
-      const { renderId, bucketName } = await renderVideo({ inputProps });
+      const { renderId, bucketName } = await renderVideo({
+        inputProps,
+        codec,
+      });
       setState({
         status: "rendering",
         progress: 0,
@@ -97,7 +105,7 @@ export const useRendering = (inputProps: z.infer<typeof CompositionProps>) => {
         renderId: null,
       });
     }
-  }, [inputProps]);
+  }, [inputProps, codec]);
 
   const undo = useCallback(() => {
     setState({ status: "init" });
