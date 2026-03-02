@@ -10,6 +10,57 @@
 
 ---
 
+## Linear Ticket Tracking
+
+> **For Claude:** You MUST update Linear tickets as you work. Use the `linear` CLI (v1.10.0, already authenticated). When starting a task, set related tickets to "In Progress". When completing a task, set them to "Done". Update the **parent epic** to "In Progress" when its first sub-issue starts, and "Done" when all sub-issues are complete.
+
+**Commands:**
+```bash
+linear issue update CLI-XX --state "In Progress"   # When starting work
+linear issue update CLI-XX --state "Done"           # When task is complete
+```
+
+### Task → Linear Ticket Mapping
+
+| Task | Linear Tickets | Epic |
+|------|---------------|------|
+| Task 1: Test Infrastructure | _(no ticket — infra)_ | — |
+| Task 2: Remove 3D/Lottie | CLI-12 (US-1.1) | CLI-5 (Epic 1) |
+| Task 3: Rewrite Prompts | CLI-12 (US-1.1), CLI-13 (US-1.2) | CLI-5 (Epic 1) |
+| Task 4: Insert Type Detection | CLI-14 (US-1.3) | CLI-5 (Epic 1) |
+| Task 5: Create New Skills | CLI-15 (US-2.1), CLI-16 (US-2.2), CLI-17 (US-2.3), CLI-18 (US-2.4) | CLI-6 (Epic 2) |
+| Task 6: Create Code Examples | CLI-15 (US-2.1), CLI-16 (US-2.2), CLI-17 (US-2.3), CLI-18 (US-2.4) | CLI-6 (Epic 2) |
+| Task 7: Update Skill Detection | CLI-14 (US-1.3), CLI-18 (US-2.4) | CLI-5, CLI-6 |
+| Task 8: Insert Type Badge UI | CLI-14 (US-1.3) | CLI-5 (Epic 1) |
+| Task 9: Brand Kit Types | CLI-19 (US-3.1) | CLI-7 (Epic 3) |
+| Task 10: Brand Kit Setup UI | CLI-19 (US-3.1) | CLI-7 (Epic 3) |
+| Task 11: Brand Kit Injection | CLI-20 (US-3.2) | CLI-7 (Epic 3) |
+| Task 12: Default Brand Kit Banner | CLI-21 (US-3.3) | CLI-7 (Epic 3) |
+| Task 13: Checkerboard Preview | CLI-22 (US-4.1) | CLI-8 (Epic 4) |
+| Task 14: Transparent WebM Render | CLI-23 (US-4.2) | CLI-8 (Epic 4) |
+| Task 15: Export Format Selector | CLI-24 (US-4.3) | CLI-8 (Epic 4) |
+| Task 16: Install Auth/DB Deps | CLI-29 (US-6.3) | CLI-10 (Epic 6) |
+| Task 17: Database Schema | CLI-29 (US-6.3) | CLI-10 (Epic 6) |
+| Task 18: Clerk Auth | CLI-27 (US-6.1) | CLI-10 (Epic 6) |
+| Task 19: Stripe Billing | CLI-28 (US-6.2) | CLI-10 (Epic 6) |
+| Task 20: Brand Kit DB Migration | CLI-19 (US-3.1), CLI-20 (US-3.2) | CLI-7 (Epic 3) |
+| Task 21: Aspect Ratio Presets | CLI-25 (US-5.1) | CLI-9 (Epic 5) |
+| Task 22: Duration Slider | CLI-26 (US-5.2) | CLI-9 (Epic 5) |
+| Task 23: Library Page | CLI-30 (US-7.1) | CLI-11 (Epic 7) |
+| Task 24: Landing Page | CLI-31 (US-7.2) | CLI-11 (Epic 7) |
+| Task 25: Onboarding Flow | CLI-32 (US-7.3) | CLI-11 (Epic 7) |
+| Task 26: Navigation/Polish | _(no ticket — polish)_ | — |
+
+### Milestone → Epic Completion
+
+When a milestone is done, verify all its epic parent tickets are marked "Done":
+- **After M1:** CLI-5 (Epic 1) ✓, CLI-6 (Epic 2) ✓
+- **After M2:** CLI-7 (Epic 3) ✓, CLI-8 (Epic 4) ✓
+- **After M3:** CLI-10 (Epic 6) ✓, update CLI-7 (Epic 3 — DB migration)
+- **After M4:** CLI-9 (Epic 5) ✓, CLI-11 (Epic 7) ✓
+
+---
+
 ## Milestone 1: "It Generates Inserts" (Epics 1+2)
 
 ### Task 1: Set Up Test Infrastructure
