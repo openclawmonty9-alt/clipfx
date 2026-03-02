@@ -13,6 +13,7 @@ import {
 } from "@/lib/prompts";
 import { BrandKitSchema, type BrandKit } from "@/lib/brand-kit";
 import { InsertTypeDetectionSchema } from "@/lib/insert-types";
+import { PLANS, type PlanTier } from "@/lib/stripe";
 import { createOpenAI } from "@ai-sdk/openai";
 import { generateObject, streamText } from "ai";
 import { z } from "zod";
@@ -195,6 +196,47 @@ export async function POST(req: Request) {
       brandKit = BrandKitSchema.parse(rawBrandKit);
     } catch {
       // Invalid brand kit — ignore silently
+    }
+  }
+
+  // Usage check: enforce generation limits when auth is configured
+  if (process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && !isFollowUp) {
+    try {
+      const { auth } = await import("@clerk/nextjs/server");
+      const { userId: clerkId } = await auth();
+      if (clerkId) {
+        const { db } = await import("@/db");
+        const { users } = await import("@/db/schema");
+        const { eq } = await import("drizzle-orm");
+
+        const [user] = await db
+          .select()
+          .from(users)
+          .where(eq(users.clerkId, clerkId))
+          .limit(1);
+
+        if (user) {
+          const tier = user.subscriptionTier as PlanTier;
+          const plan = PLANS[tier];
+          if (user.generationCount >= plan.limit) {
+            return new Response(
+              JSON.stringify({
+                error: `You've reached your ${plan.name} plan limit of ${plan.limit} generations this month. Upgrade at /pricing for more.`,
+                type: "usage_limit",
+              }),
+              { status: 429, headers: { "Content-Type": "application/json" } },
+            );
+          }
+
+          // Increment generation count
+          await db
+            .update(users)
+            .set({ generationCount: user.generationCount + 1 })
+            .where(eq(users.clerkId, clerkId));
+        }
+      }
+    } catch {
+      // Auth not available or DB error — allow generation to proceed
     }
   }
 
