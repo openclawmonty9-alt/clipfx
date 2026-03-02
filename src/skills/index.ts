@@ -1,14 +1,30 @@
 import { examples } from "@/examples/code";
 
 // Import markdown files at build time
+import calloutSkill from "./callout.md";
 import chartsSkill from "./charts.md";
+import comparisonSkill from "./comparison.md";
+import listRevealSkill from "./list-reveal.md";
+import metricCardSkill from "./metric-card.md";
+import processFlowSkill from "./process-flow.md";
+import progressIndicatorSkill from "./progress-indicator.md";
 import sequencingSkill from "./sequencing.md";
 import springPhysicsSkill from "./spring-physics.md";
+import statCounterSkill from "./stat-counter.md";
+import timelineSkill from "./timeline.md";
 import transitionsSkill from "./transitions.md";
 import typographySkill from "./typography.md";
 
 // Guidance skills (markdown files with patterns/rules)
 const GUIDANCE_SKILLS = [
+  "stat-counter",
+  "comparison",
+  "process-flow",
+  "metric-card",
+  "callout",
+  "list-reveal",
+  "progress-indicator",
+  "timeline",
   "charts",
   "typography",
   "transitions",
@@ -18,6 +34,11 @@ const GUIDANCE_SKILLS = [
 
 // Example skills (complete working code references)
 const EXAMPLE_SKILLS = [
+  "example-stat-counter",
+  "example-comparison",
+  "example-process-flow",
+  "example-metric-card",
+  "example-callout",
   "example-histogram",
   "example-progress-bar",
   "example-text-rotation",
@@ -33,6 +54,14 @@ export type SkillName = (typeof SKILL_NAMES)[number];
 
 // Map guidance skill names to imported content
 const guidanceSkillContent: Record<(typeof GUIDANCE_SKILLS)[number], string> = {
+  "stat-counter": statCounterSkill,
+  comparison: comparisonSkill,
+  "process-flow": processFlowSkill,
+  "metric-card": metricCardSkill,
+  callout: calloutSkill,
+  "list-reveal": listRevealSkill,
+  "progress-indicator": progressIndicatorSkill,
+  timeline: timelineSkill,
   charts: chartsSkill,
   typography: typographySkill,
   transitions: transitionsSkill,
@@ -42,6 +71,11 @@ const guidanceSkillContent: Record<(typeof GUIDANCE_SKILLS)[number], string> = {
 
 // Map example skill names to example IDs
 const exampleIdMap: Record<(typeof EXAMPLE_SKILLS)[number], string> = {
+  "example-stat-counter": "stat-counter",
+  "example-comparison": "comparison",
+  "example-process-flow": "process-flow",
+  "example-metric-card": "metric-card",
+  "example-callout": "callout",
   "example-histogram": "histogram",
   "example-progress-bar": "progress-bar",
   "example-text-rotation": "text-rotation",
@@ -81,17 +115,32 @@ export function getCombinedSkillContent(skills: SkillName[]): string {
   return contents.join("\n\n---\n\n");
 }
 
-export const SKILL_DETECTION_PROMPT = `Classify this motion graphics prompt into ALL applicable categories.
+export const SKILL_DETECTION_PROMPT = `Classify this insert prompt into ALL applicable categories.
 A prompt can match multiple categories. Only include categories that are clearly relevant.
 
-Guidance categories (patterns and rules):
-- charts: data visualizations, graphs, histograms, bar charts, pie charts, progress bars, statistics, metrics
-- typography: kinetic text, typewriter effects, text animations, word carousels, animated titles, text-heavy content
-- transitions: scene changes, fades between clips, slide transitions, wipes, multiple scenes
-- sequencing: multiple elements appearing at different times, staggered animations, choreographed entrances
-- spring-physics: bouncy animations, organic motion, elastic effects, overshoot animations
+Insert-specific guidance (patterns for overlay types):
+- stat-counter: animated numbers, counting up, revenue, prices, percentages, statistics
+- comparison: side-by-side, before/after, vs, pros/cons, two options compared
+- process-flow: steps, sequences, tutorials, how-to, numbered processes
+- metric-card: single key metric with icon, label, and trend indicator
+- callout: quotes, highlights, key takeaways, "did you know", emphasized text
+- list-reveal: ranked lists, top N, multiple items revealed one-by-one
+- progress-indicator: progress bars, completion rates, percentage indicators
+- timeline: chronological events, milestones, history, dated sequences
+
+General guidance (patterns and rules):
+- charts: data visualizations, graphs, histograms, bar charts, pie charts
+- typography: kinetic text, typewriter effects, text animations, word carousels, animated titles
+- transitions: scene changes, fades between clips, slide transitions, wipes
+- sequencing: multiple elements appearing at different times, staggered animations
+- spring-physics: bouncy animations, organic motion, elastic effects
 
 Code examples (complete working references):
+- example-stat-counter: animated $3K counter with spring counting and label fade-in
+- example-comparison: before vs after panels sliding in from opposite sides with VS badge
+- example-process-flow: 3-step sequential reveal with numbered circles and connecting lines
+- example-metric-card: single metric card with icon, count-up value, and trend arrow
+- example-callout: highlighted text with word-by-word reveal and accent bar
 - example-histogram: animated bar chart with spring animations and @remotion/shapes
 - example-progress-bar: loading bar animation from 0 to 100%
 - example-text-rotation: rotating words with fade/blur transitions
