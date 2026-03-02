@@ -1,7 +1,5 @@
 import * as Babel from "@babel/standalone";
-import { Lottie } from "@remotion/lottie";
 import * as RemotionShapes from "@remotion/shapes";
-import { ThreeCanvas } from "@remotion/three";
 import {
   TransitionSeries,
   linearTiming,
@@ -15,6 +13,7 @@ import { wipe } from "@remotion/transitions/wipe";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   AbsoluteFill,
+  Easing,
   Img,
   Sequence,
   interpolate,
@@ -22,7 +21,6 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import * as THREE from "three";
 
 export interface CompilationResult {
   Component: React.ComponentType | null;
@@ -103,6 +101,7 @@ export function compileCode(code: string): CompilationResult {
       spring,
       Sequence,
       Img,
+      Easing,
     };
 
     const wrappedCode = `${transpiled.code}\nreturn DynamicAnimation;`;
@@ -111,9 +110,6 @@ export function compileCode(code: string): CompilationResult {
       "React",
       "Remotion",
       "RemotionShapes",
-      "Lottie",
-      "ThreeCanvas",
-      "THREE",
       "AbsoluteFill",
       "interpolate",
       "useCurrentFrame",
@@ -121,6 +117,7 @@ export function compileCode(code: string): CompilationResult {
       "spring",
       "Sequence",
       "Img",
+      "Easing",
       "useState",
       "useEffect",
       "useMemo",
@@ -157,9 +154,6 @@ export function compileCode(code: string): CompilationResult {
       React,
       Remotion,
       RemotionShapes,
-      Lottie,
-      ThreeCanvas,
-      THREE,
       AbsoluteFill,
       interpolate,
       useCurrentFrame,
@@ -167,6 +161,7 @@ export function compileCode(code: string): CompilationResult {
       spring,
       Sequence,
       Img,
+      Easing,
       useState,
       useEffect,
       useMemo,

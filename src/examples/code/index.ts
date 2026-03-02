@@ -1,8 +1,6 @@
 import { animatedShapesExample } from "./animated-shapes";
-import { fallingSpheresExample } from "./falling-spheres";
 import { goldPriceChartExample } from "./gold-price-chart";
 import { histogramExample } from "./histogram";
-import { lottieAnimationExample } from "./lottie-animation";
 import { progressBarExample } from "./progress-bar";
 import { textRotationExample } from "./text-rotation";
 import { typewriterHighlightExample } from "./typewriter-highlight";
@@ -15,7 +13,7 @@ export interface RemotionExample {
   code: string;
   durationInFrames: number;
   fps: number;
-  category: "Text" | "Charts" | "Animation" | "3D" | "Other";
+  category: "Text" | "Charts" | "Animation" | "Other";
 }
 
 export const examples: RemotionExample[] = [
@@ -23,8 +21,6 @@ export const examples: RemotionExample[] = [
   histogramExample,
   progressBarExample,
   animatedShapesExample,
-  lottieAnimationExample,
-  fallingSpheresExample,
   goldPriceChartExample,
   typewriterHighlightExample,
   wordCarouselExample,
