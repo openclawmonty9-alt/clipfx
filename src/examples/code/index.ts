@@ -1,7 +1,12 @@
 import { animatedShapesExample } from "./animated-shapes";
+import { calloutExample } from "./callout";
+import { comparisonExample } from "./comparison";
 import { goldPriceChartExample } from "./gold-price-chart";
 import { histogramExample } from "./histogram";
+import { metricCardExample } from "./metric-card";
+import { processFlowExample } from "./process-flow";
 import { progressBarExample } from "./progress-bar";
+import { statCounterExample } from "./stat-counter";
 import { textRotationExample } from "./text-rotation";
 import { typewriterHighlightExample } from "./typewriter-highlight";
 import { wordCarouselExample } from "./word-carousel";
@@ -17,6 +22,11 @@ export interface RemotionExample {
 }
 
 export const examples: RemotionExample[] = [
+  statCounterExample,
+  comparisonExample,
+  processFlowExample,
+  metricCardExample,
+  calloutExample,
   textRotationExample,
   histogramExample,
   progressBarExample,

@@ -13,14 +13,14 @@ import { examplePrompts } from "@/examples/prompts";
 import { useImageAttachments } from "@/hooks/useImageAttachments";
 import { MODELS, type ModelId } from "@/types/generation";
 import {
+  ArrowLeftRight,
   ArrowUp,
-  BarChart3,
-  Disc,
+  DollarSign,
   Hash,
-  MessageCircle,
+  ListOrdered,
   Paperclip,
   SquareArrowOutUpRight,
-  Type,
+  TrendingUp,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -28,11 +28,11 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const iconMap: Record<string, LucideIcon> = {
-  Type,
-  MessageCircle,
+  DollarSign,
+  ListOrdered,
+  ArrowLeftRight,
+  TrendingUp,
   Hash,
-  BarChart3,
-  Disc,
 };
 
 interface LandingPageInputProps {
@@ -96,7 +96,7 @@ export function LandingPageInput({
   return (
     <div className="flex flex-col items-center justify-center flex-1 px-4">
       <h1 className="text-5xl font-bold text-white mb-10 text-center">
-        What do you want to create?
+        What did you say on camera?
       </h1>
 
       <form onSubmit={handleSubmit} className="w-full max-w-3xl">
@@ -150,7 +150,7 @@ export function LandingPageInput({
             placeholder={
               isDragging
                 ? "Drop images here..."
-                : "Describe your animation... (paste or drop images)"
+                : "Describe your content... (paste or drop images)"
             }
             className="w-full bg-transparent text-foreground placeholder:text-muted-foreground-dim focus:outline-none resize-none overflow-y-auto text-base min-h-[60px] max-h-[200px]"
             style={{ fieldSizing: "content" }}
