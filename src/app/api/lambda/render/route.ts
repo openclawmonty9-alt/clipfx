@@ -35,8 +35,12 @@ export const POST = executeApi<RenderMediaOnLambdaOutput, typeof RenderRequest>(
       );
     }
 
+    const codec = body.codec ?? "vp8";
+    const imageFormat = codec === "h264" ? "jpeg" : "png";
+    const extension = codec === "vp8" ? "webm" : codec === "prores" ? "mov" : "mp4";
+
     const result = await renderMediaOnLambda({
-      codec: "h264",
+      codec,
       functionName: speculateFunctionName({
         diskSizeInMb: DISK,
         memorySizeInMb: RAM,
@@ -46,10 +50,11 @@ export const POST = executeApi<RenderMediaOnLambdaOutput, typeof RenderRequest>(
       serveUrl: SITE_NAME,
       composition: COMP_NAME,
       inputProps: body.inputProps,
+      imageFormat,
       framesPerLambda: 60,
       downloadBehavior: {
         type: "download",
-        fileName: "video.mp4",
+        fileName: `clipfx-insert.${extension}`,
       },
     });
 

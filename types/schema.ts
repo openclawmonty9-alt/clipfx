@@ -3,6 +3,7 @@ import { CompositionProps } from "./constants";
 
 export const RenderRequest = z.object({
   inputProps: CompositionProps,
+  codec: z.enum(["vp8", "prores", "h264"]).optional(),
 });
 
 export const ProgressRequest = z.object({
