@@ -61,8 +61,9 @@ function extractComponentBody(code: string): string {
   cleaned = cleaned.trim();
 
   // Extract body from "export const MyAnimation = () => { ... };"
+  // Also handles type annotations like ": React.FC" or ": React.FC<Props>"
   const match = cleaned.match(
-    /^([\s\S]*?)export\s+const\s+\w+\s*=\s*\(\s*\)\s*=>\s*\{([\s\S]*)\};?\s*$/,
+    /^([\s\S]*?)export\s+const\s+\w+\s*(?::\s*[\w.<>,\s|]+)?\s*=\s*\(\s*\)\s*=>\s*\{([\s\S]*)\};?\s*$/,
   );
 
   if (match) {
